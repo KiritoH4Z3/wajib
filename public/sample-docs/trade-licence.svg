@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="440" viewBox="0 0 340 440" font-family="Inter, Arial, sans-serif">
+  <rect width="340" height="440" fill="#ffffff" stroke="#E7E5E4"/>
+  <rect width="340" height="64" fill="#0F766E"/>
+  <text x="20" y="29" fill="#ffffff" font-size="13" font-weight="700">GOVERNMENT OF DUBAI</text>
+  <text x="20" y="48" fill="#CFFAF4" font-size="11">Department of Economy &amp; Tourism</text>
+  <text x="20" y="98" fill="#1A1A1A" font-size="15" font-weight="700">TRADE LICENCE</text>
+  <line x1="20" y1="110" x2="320" y2="110" stroke="#E7E5E4"/>
+  <g fill="#6b6b6b" font-size="9">
+    <text x="20" y="138">LICENCE No.</text>
+    <text x="20" y="178">TRADE NAME</text>
+    <text x="20" y="218">LEGAL TYPE</text>
+    <text x="20" y="258">ISSUE DATE</text>
+    <text x="180" y="258">EXPIRY DATE</text>
+    <text x="20" y="298">ACTIVITY</text>
+  </g>
+  <g fill="#1A1A1A" font-size="13" font-weight="600">
+    <text x="20" y="156">CN-1098445</text>
+    <text x="20" y="196">Cedar &amp; Sage Trading LLC</text>
+    <text x="20" y="236">Limited Liability Company</text>
+    <text x="20" y="276">11 / 05 / 2022</text>
+    <text x="180" y="276">20 / 11 / 2026</text>
+    <text x="20" y="316">General Trading</text>
+  </g>
+  <rect x="20" y="346" width="120" height="64" fill="#FAFAF9" stroke="#E7E5E4"/>
+  <text x="80" y="382" fill="#B8860B" font-size="10" text-anchor="middle" font-weight="700">OFFICIAL</text>
+  <text x="80" y="396" fill="#B8860B" font-size="10" text-anchor="middle" font-weight="700">SEAL</text>
+  <text x="20" y="430" fill="#9a9a9a" font-size="8">Sample document — Wajib demo. Not a real licence.</text>
+</svg>

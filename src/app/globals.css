@@ -2,26 +2,153 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+/*
+ * Wajib design tokens — a calm, premium, trustworthy compliance/fintech palette.
+ * All colors are stored as HSL channel triplets so Tailwind can wrap them with
+ * hsl(var(--token) / <alpha>) and opacity utilities keep working.
+ */
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Surfaces & ink */
+    --background: 60 9% 98%;          /* #FAFAF9 near-white, warm */
+    --foreground: 0 0% 10%;           /* #1A1A1A deep ink */
+    --card: 0 0% 100%;                /* #FFFFFF */
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Brand — confident deep teal (trust + "safe/compliant") */
+    --primary: 175 77% 26%;           /* #0F766E */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 60 5% 96%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 60 5% 96%;
+    --muted-foreground: 25 5% 45%;
+    --accent: 175 32% 94%;            /* subtle teal tint for hovers */
+    --accent-foreground: 175 77% 18%;
+
+    --destructive: 0 72% 51%;         /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Hairlines & focus */
+    --border: 24 6% 90%;              /* #E7E5E4 */
+    --input: 24 6% 90%;
+    --ring: 175 77% 26%;
+
+    /* Status semantics — used consistently everywhere */
+    --success: 142 72% 36%;           /* #16A34A compliant / done */
+    --success-foreground: 0 0% 100%;
+    --warning: 32 95% 44%;            /* #D97706 due soon (<=30d) */
+    --warning-foreground: 0 0% 100%;
+    --danger: 0 72% 51%;              /* #DC2626 overdue / urgent (<=7d or past) */
+    --danger-foreground: 0 0% 100%;
+
+    /* Single gold accent — reserved for the "fine exposure avoided" hero only */
+    --gold: 43 89% 38%;               /* #B8860B */
+    --gold-foreground: 0 0% 100%;
+
+    /* Chart series (recharts) */
+    --chart-1: 175 77% 30%;           /* teal  */
+    --chart-2: 142 72% 40%;           /* green */
+    --chart-3: 32 95% 50%;            /* amber */
+    --chart-4: 0 72% 55%;             /* red   */
+    --chart-5: 43 89% 45%;            /* gold  */
+
+    --radius: 0.75rem;                /* rounded-xl feel */
+
+    /* Sidebar surface */
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 175 77% 26%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 175 32% 94%;
+    --sidebar-accent-foreground: 175 77% 18%;
+    --sidebar-border: 24 6% 90%;
+    --sidebar-ring: 175 77% 26%;
+  }
+
+  /* Dark theme is out of scope for the prototype; tokens kept valid so nothing breaks. */
+  .dark {
+    --background: 200 6% 8%;
+    --foreground: 0 0% 98%;
+    --card: 200 6% 11%;
+    --card-foreground: 0 0% 98%;
+    --popover: 200 6% 11%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 175 60% 45%;
+    --primary-foreground: 200 6% 8%;
+    --secondary: 200 5% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 200 5% 18%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 175 40% 20%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 100% / 10%;
+    --input: 0 0% 100% / 15%;
+    --ring: 175 60% 45%;
+    --success: 142 60% 45%;
+    --success-foreground: 200 6% 8%;
+    --warning: 32 90% 55%;
+    --warning-foreground: 200 6% 8%;
+    --danger: 0 72% 60%;
+    --danger-foreground: 200 6% 8%;
+    --gold: 43 80% 55%;
+    --gold-foreground: 200 6% 8%;
+    --chart-1: 175 60% 50%;
+    --chart-2: 142 60% 50%;
+    --chart-3: 32 90% 60%;
+    --chart-4: 0 72% 62%;
+    --chart-5: 43 80% 58%;
+    --sidebar: 200 6% 11%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 175 60% 45%;
+    --sidebar-primary-foreground: 200 6% 8%;
+    --sidebar-accent: 175 40% 20%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 100% / 10%;
+    --sidebar-ring: 175 60% 45%;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Tabular, lining numerals everywhere a figure should align (dates & AED). */
+  .nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  /* Subtle hover lift for interactive cards */
+  .lift {
+    @apply transition-all duration-200 ease-out;
+  }
+  .lift:hover {
+    @apply -translate-y-0.5 shadow-md;
+  }
+  /* Soft premium card shadow */
+  .shadow-card {
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 3px 0 rgb(0 0 0 / 0.04);
+  }
+}
+
+@layer base {
+  /* RTL readiness — flip horizontal padding/margins handled per-component with logical utils. */
+  [dir="rtl"] {
+    direction: rtl;
   }
 }
