@@ -108,7 +108,7 @@ export function ObligationDrawer({
                       toast(`${obligation.title} reopened`);
                     } else {
                       markDone(obligation.id);
-                      toast.success(`${obligation.title} — ${t.common.markedDone.toLowerCase()}`);
+                      toast.success(`${obligation.title}: ${t.common.markedDone.toLowerCase()}`);
                     }
                   }}
                 >

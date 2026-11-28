@@ -52,7 +52,7 @@ export default function DesignPage() {
     <div className="mx-auto max-w-5xl space-y-10">
       <header className="space-y-1">
         <p className="text-xs font-medium uppercase tracking-wide text-primary">Design system</p>
-        <h1 className="text-2xl font-semibold tracking-tight">Wajib — components &amp; tokens</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Wajib components &amp; tokens</h1>
         <p className="text-sm text-muted-foreground">
           A calm, premium, trustworthy palette for a compliance product. Status colours are used
           consistently across every screen.
@@ -78,7 +78,7 @@ export default function DesignPage() {
           <div className="text-3xl font-semibold tracking-tight">Compliance, on autopilot</div>
           <div className="text-xl font-semibold">Section heading</div>
           <div className="text-base">
-            Body text — clear and precise. The quick brown fox jumps over the lazy dog.
+            Body text, clear and precise. The quick brown fox jumps over the lazy dog.
           </div>
           <div className="text-sm text-muted-foreground">Muted secondary text and helper copy.</div>
           <div className="grid grid-cols-2 gap-2 border-t pt-3 text-sm sm:grid-cols-3">
@@ -113,7 +113,7 @@ export default function DesignPage() {
         </div>
       </Section>
 
-      <Section title="Hero number" description="Gold count-up — reserved for the fine-exposure metric only.">
+      <Section title="Hero number" description="Gold count-up, reserved for the fine-exposure metric only.">
         <Card className="p-6">
           <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             AED fine exposure avoided

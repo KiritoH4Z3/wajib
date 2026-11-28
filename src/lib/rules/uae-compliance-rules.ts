@@ -22,7 +22,7 @@ import type {
 export const RULES_VERSION = "2026.06";
 
 export const DISCLAIMER =
-  "Informational only — not tax or legal advice. Deadlines and fine figures are " +
+  "Informational only, not tax or legal advice. Deadlines and fine figures are " +
   "indicative and should be confirmed with the relevant UAE authority (FTA, MoHRE, " +
   "ICP/GDRFA, or the licensing free zone) or a qualified adviser.";
 
@@ -59,9 +59,9 @@ export const PENALTY = {
 
 // ── Jurisdiction metadata ───────────────────────────────────────────────────
 export const JURISDICTIONS: Record<Jurisdiction, JurisdictionMeta> = {
-  MAINLAND_DUBAI: { id: "MAINLAND_DUBAI", label: "Mainland — Dubai", isFreeZone: false, authority: "Dubai DET" },
-  MAINLAND_ABU_DHABI: { id: "MAINLAND_ABU_DHABI", label: "Mainland — Abu Dhabi", isFreeZone: false, authority: "ADDED" },
-  MAINLAND_SHARJAH: { id: "MAINLAND_SHARJAH", label: "Mainland — Sharjah", isFreeZone: false, authority: "SEDD" },
+  MAINLAND_DUBAI: { id: "MAINLAND_DUBAI", label: "Mainland, Dubai", isFreeZone: false, authority: "Dubai DET" },
+  MAINLAND_ABU_DHABI: { id: "MAINLAND_ABU_DHABI", label: "Mainland, Abu Dhabi", isFreeZone: false, authority: "ADDED" },
+  MAINLAND_SHARJAH: { id: "MAINLAND_SHARJAH", label: "Mainland, Sharjah", isFreeZone: false, authority: "SEDD" },
   DMCC: { id: "DMCC", label: "DMCC Free Zone", isFreeZone: true, authority: "DMCC" },
   IFZA: { id: "IFZA", label: "IFZA Free Zone", isFreeZone: true, authority: "IFZA" },
   JAFZA: { id: "JAFZA", label: "JAFZA Free Zone", isFreeZone: true, authority: "JAFZA" },
@@ -79,12 +79,12 @@ const SRC = {
     eff: "2024-03-01",
   },
   CT_FILE: {
-    ref: "UAE Corporate Tax Law — Art. 53 (filing within 9 months)",
+    ref: "UAE Corporate Tax Law, Art. 53 (filing within 9 months)",
     url: "https://tax.gov.ae/en/taxes/corporate.tax.aspx",
     eff: "2023-06-01",
   },
   VAT: {
-    ref: "FTA VAT — return due 28 days after period end; Cabinet Decision 129/2025",
+    ref: "FTA VAT: return due 28 days after period end; Cabinet Decision 129/2025",
     url: "https://tax.gov.ae/en/taxes/vat.aspx",
     eff: "2018-01-01",
   },
@@ -94,28 +94,28 @@ const SRC = {
     eff: "2020-01-01",
   },
   WPS: {
-    ref: "MoHRE WPS Resolution — wages by the 1st, no grace",
+    ref: "MoHRE WPS Resolution, wages by the 1st, no grace",
     url: "https://www.mohre.gov.ae/en/services/wages-protection-system.aspx",
     eff: "2026-06-01",
   },
   SBR: {
-    ref: "FTA Small Business Relief — Ministerial Decision 73 of 2023",
+    ref: "FTA Small Business Relief, Ministerial Decision 73 of 2023",
     url: "https://tax.gov.ae/en/taxes/corporate.tax.aspx",
     eff: "2023-06-01",
   },
   VISA: {
-    ref: "ICP — unified visa overstay fine AED 50/day",
+    ref: "ICP: unified visa overstay fine AED 50/day",
     url: "https://icp.gov.ae/en/",
     eff: "2026-02-11",
   },
   EID: {
-    ref: "ICP — Emirates ID renewal (AED 20/day, cap AED 1,000)",
+    ref: "ICP: Emirates ID renewal (AED 20/day, cap AED 1,000)",
     url: "https://icp.gov.ae/en/",
     eff: "2020-01-01",
   },
   ESTAB: {
     // FLAGGED: official ICP/GDRFA cite AED 100/month; some industry sources cite AED 500/month.
-    ref: "ICP/GDRFA — establishment card renewal (AED 100/month, cap AED 1,000) — verify rate",
+    ref: "ICP/GDRFA: establishment card renewal (AED 100/month, cap AED 1,000), verify rate",
     url: "https://icp.gov.ae/en/",
     eff: "2020-01-01",
   },
@@ -348,9 +348,9 @@ export const RULES: ComplianceRule[] = [
           category: "RELIEF",
           title: "Elect Small Business Relief",
           dueDate,
-          penalty: { kind: "NONE", basis: "No fine — relief opportunity; regime expires 31 Dec 2026" },
+          penalty: { kind: "NONE", basis: "No fine. Relief opportunity; regime expires 31 Dec 2026" },
           plainEnglish:
-            "Revenue is under AED 3m, so you can elect Small Business Relief (0% Corporate Tax) when filing — but you must actively elect, and the regime only covers tax periods ending on or before 31 December 2026.",
+            "Revenue is under AED 3m, so you can elect Small Business Relief (0% Corporate Tax) when filing, but you must actively elect, and the regime only covers tax periods ending on or before 31 December 2026.",
           sourceRef: SRC.SBR.ref,
           sourceUrl: SRC.SBR.url,
           effectiveFrom: SRC.SBR.eff,
@@ -442,7 +442,7 @@ export const RULES: ComplianceRule[] = [
             kind: "FIXED",
             amount: PENALTY.WPS_INDICATIVE,
             basis:
-              "No flat fine — MoHRE escalation: day-2 alerts, day-5 new-permit hold, day-11 fines (repeat), day-16 permit suspension. Figure is an indicative disruption proxy.",
+              "No flat fine. MoHRE escalation: day-2 alerts, day-5 new-permit hold, day-11 fines (repeat), day-16 permit suspension. Figure is an indicative disruption proxy.",
           },
           plainEnglish: `Ensure all ${company.employeeCount} employees' wages clear through WPS by the 1st of the month (at least 85% of payroll). The June 2026 rule removed the previous grace period.`,
           sourceRef: SRC.WPS.ref,
@@ -469,7 +469,7 @@ export const RULES: ComplianceRule[] = [
           ruleId: "immigration",
           idSuffix: doc.id,
           category: "IMMIGRATION" as const,
-          title: `${immigrationLabel[doc.type]} — ${doc.holderName}`,
+          title: `${immigrationLabel[doc.type]}: ${doc.holderName}`,
           dueDate: startOfDay(parseISO(doc.expiryDate)),
           penalty: immigrationPenalty(doc),
           plainEnglish: `Renew the ${immigrationLabel[doc.type].toLowerCase()} for ${doc.holderName} (no. ${doc.number}) before it expires to avoid fines and blocked immigration transactions.`,

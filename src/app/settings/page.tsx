@@ -72,7 +72,7 @@ export default function SettingsPage() {
             <Input id="firm" defaultValue="Mansoori Advisory" />
           </div>
         </div>
-        <p className="text-xs text-muted-foreground">Stub only — not persisted in the prototype.</p>
+        <p className="text-xs text-muted-foreground">Stub only, not persisted in the prototype.</p>
       </Card>
 
       {/* Notifications */}

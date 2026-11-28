@@ -87,9 +87,9 @@ const ENTITY_TYPES: { value: EntityType; label: string }[] = [
 const VAT_OPTIONS: { value: VatStagger; label: string }[] = [
   { value: "NONE", label: "Not VAT-registered" },
   { value: "MONTHLY", label: "Monthly" },
-  { value: "QUARTER_MAR_JUN_SEP_DEC", label: "Quarterly — Mar/Jun/Sep/Dec" },
-  { value: "QUARTER_JAN_APR_JUL_OCT", label: "Quarterly — Jan/Apr/Jul/Oct" },
-  { value: "QUARTER_FEB_MAY_AUG_NOV", label: "Quarterly — Feb/May/Aug/Nov" },
+  { value: "QUARTER_MAR_JUN_SEP_DEC", label: "Quarterly: Mar/Jun/Sep/Dec" },
+  { value: "QUARTER_JAN_APR_JUL_OCT", label: "Quarterly: Jan/Apr/Jul/Oct" },
+  { value: "QUARTER_FEB_MAY_AUG_NOV", label: "Quarterly: Feb/May/Aug/Nov" },
 ];
 
 const FYE_OPTIONS = ["12-31", "03-31", "06-30", "09-30"];
@@ -239,7 +239,7 @@ export default function OnboardingPage() {
                 </span>
               </span>
               <span className="text-xs text-muted-foreground">
-                Trade licence, VAT certificate or Emirates ID — we extract the fields for you.
+                Trade licence, VAT certificate or Emirates ID. We extract the fields for you.
               </span>
             </button>
 
@@ -260,7 +260,7 @@ export default function OnboardingPage() {
               </span>
               <span className="text-sm font-semibold">Enter manually</span>
               <span className="text-xs text-muted-foreground">
-                Type the key facts — licence number, dates, jurisdiction and VAT details.
+                Type the key facts: licence number, dates, jurisdiction and VAT details.
               </span>
             </button>
           </div>
@@ -413,7 +413,7 @@ export default function OnboardingPage() {
               </div>
             ))}
             {preview.obligations.length === 0 && (
-              <p className="text-sm text-muted-foreground">No obligations computed — check the details entered.</p>
+              <p className="text-sm text-muted-foreground">No obligations computed. Check the details entered.</p>
             )}
           </div>
 

@@ -213,7 +213,7 @@ export default function CalendarPage() {
       {/* This month list */}
       <Card>
         <div className="border-b px-4 py-3">
-          <h2 className="text-sm font-semibold">{format(cursor, "MMMM")} — all deadlines</h2>
+          <h2 className="text-sm font-semibold">{format(cursor, "MMMM")}: all deadlines</h2>
         </div>
         <div className="space-y-2 p-3">
           {monthObligations.length === 0 ? (

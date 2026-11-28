@@ -11,7 +11,7 @@ export const SAMPLE_DOCUMENTS: SampleDocument[] = [
     id: "sample-trade-licence",
     kind: "TRADE_LICENCE",
     fileName: "trade-licence-CN-1098445.pdf",
-    label: "Trade Licence — Dubai DET",
+    label: "Trade Licence, Dubai DET",
     previewSrc: "/sample-docs/trade-licence.svg",
     fields: {
       legalName: { value: "Cedar & Sage Trading LLC", confidence: 0.98 },
@@ -27,7 +27,7 @@ export const SAMPLE_DOCUMENTS: SampleDocument[] = [
     id: "sample-vat-cert",
     kind: "VAT_CERTIFICATE",
     fileName: "vat-certificate-TRN-100774553200003.pdf",
-    label: "VAT Registration Certificate — FTA",
+    label: "VAT Registration Certificate, FTA",
     previewSrc: "/sample-docs/vat-certificate.svg",
     fields: {
       legalName: { value: "Cedar & Sage Trading LLC", confidence: 0.96 },
@@ -39,7 +39,7 @@ export const SAMPLE_DOCUMENTS: SampleDocument[] = [
     id: "sample-eid",
     kind: "EMIRATES_ID",
     fileName: "emirates-id-784-1991.jpg",
-    label: "Emirates ID — Federal Authority",
+    label: "Emirates ID, Federal Authority",
     previewSrc: "/sample-docs/emirates-id.svg",
     fields: {
       legalName: { value: "Mariam Al Suwaidi", confidence: 0.97 },

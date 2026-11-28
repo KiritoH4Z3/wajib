@@ -20,9 +20,9 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Wajib — UAE Compliance Command Center",
+  title: "Wajib: UAE Compliance Command Center",
   description:
-    "Automatically compute every UAE government compliance deadline — Corporate Tax, VAT, trade licence, WPS, visas — with fine-exposure tracking and alerts.",
+    "Automatically compute every UAE government compliance deadline (Corporate Tax, VAT, trade licence, WPS, visas) with fine-exposure tracking and alerts.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

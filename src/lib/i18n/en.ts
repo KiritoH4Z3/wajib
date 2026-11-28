@@ -55,9 +55,9 @@ export const en = {
     heroSub: "Sum of penalties you're on track to avoid across all companies.",
     trafficTitle: "Compliance at a glance",
     next5: "Next 5 deadlines",
-    health: "Compliance health — next 12 months",
+    health: "Compliance health, next 12 months",
     portfolio: "Portfolio summary",
-    noDeadlines: "Nothing due — you're all clear.",
+    noDeadlines: "Nothing due. You're all clear.",
   },
   alerts: {
     title: "Alerts center",
@@ -75,7 +75,7 @@ export const en = {
     totalAtRisk: "Total at risk",
   },
   disclaimer:
-    "Informational only — not tax or legal advice. Deadlines and fine figures are indicative and should be confirmed with the relevant UAE authority or a qualified adviser.",
+    "Informational only, not tax or legal advice. Deadlines and fine figures are indicative and should be confirmed with the relevant UAE authority or a qualified adviser.",
 };
 
 export type Dictionary = typeof en;

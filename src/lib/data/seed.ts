@@ -64,8 +64,8 @@ export const SEED_COMPANIES: Company[] = [
   // 3 ─ Freelancer / natural person: CT registration overdue (red), SBR eligible.
   {
     id: "layla",
-    legalName: "Layla Hassan — Freelance Design",
-    legalNameAr: "ليلى حسن — تصميم حر",
+    legalName: "Layla Hassan Freelance Design",
+    legalNameAr: "ليلى حسن، تصميم حر",
     entityType: "NATURAL_PERSON",
     jurisdiction: "IFZA",
     tradeLicenceNumber: "IFZA-FL-77120",
@@ -130,7 +130,7 @@ export const SEED_COMPANIES: Company[] = [
     ctRegistered: true,
     accent: "text-chart-5",
     identityDocs: [
-      { id: "horizon-eid", type: "EMIRATES_ID", holderName: "Director — Omar Faris", number: "784-1980-1190014-5", expiryDate: d(250) },
+      { id: "horizon-eid", type: "EMIRATES_ID", holderName: "Director: Omar Faris", number: "784-1980-1190014-5", expiryDate: d(250) },
       { id: "horizon-estab", type: "ESTABLISHMENT_CARD", holderName: "Horizon Holdings Ltd", number: "EST-009140", expiryDate: d(280) },
     ],
   },

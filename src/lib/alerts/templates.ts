@@ -45,9 +45,9 @@ export function emailMessage(
   const fineLine =
     obligation.estimatedFineAED > 0
       ? `  • Estimated fine if missed: ${formatAED(obligation.estimatedFineAED)}\n`
-      : "  • No direct fine — but acting protects your relief/standing\n";
+      : "  • No direct fine, but acting protects your relief/standing\n";
   return {
-    subject: `Action needed: ${obligation.title} due ${formatDate(obligation.dueDate)} — ${company.legalName}`,
+    subject: `Action needed: ${obligation.title} due ${formatDate(obligation.dueDate)} (${company.legalName})`,
     body:
       `Hi ${company.legalName} team,\n\n` +
       `This is a reminder from Wajib that a compliance obligation is approaching (${offsetPhrase(offsetDays)}):\n\n` +
@@ -56,7 +56,7 @@ export function emailMessage(
       fineLine +
       `\nWhat to do:\n${obligation.plainEnglish}\n\n` +
       `Source: ${obligation.sourceRef}\n\n` +
-      `— Wajib\n` +
-      `Informational only — not tax or legal advice. Figures are indicative.`,
+      `Wajib\n` +
+      `Informational only, not tax or legal advice. Figures are indicative.`,
   };
 }
